@@ -53,3 +53,18 @@ static const Record *find_record(const Node *root, int key) {
 
   return NULL;
 }
+
+static int insertIntoLeaf(Leaf *leaf, int key, char *value) {
+  if (leaf->count == 2) {
+    return 0;
+  }
+  int i = leaf->count;
+  while (i > 0 && key < leaf->records[i].key) {
+    leaf->records[i] = leaf->records[i - 1];
+    i--;
+  }
+
+  leaf->records[i] = (Record){.key = key, .value = value};
+  leaf->count++;
+  return 1;
+}
